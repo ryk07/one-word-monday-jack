@@ -24,6 +24,19 @@ import { dirname, join } from "node:path";
 
 const WORD = "Startday";
 
+// The gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 20
+// characters, not only white space, and a single word with no spaces.
+// Refuse to write anything that would fail the gate rather than
+// shipping an invalid entry.
+if (
+  WORD.length < 1 ||
+  WORD.length > 20 ||
+  /\s/.test(WORD) ||
+  WORD.trim() !== WORD
+) {
+  throw new Error(`entry word fails the gate: ${JSON.stringify(WORD)}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const outPath = join(outDir, "entry.txt");
 
